@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A personal AI assistant for writing, translation, learning and coding.">
+  <title>Personal AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+*{box-sizing:border-box} :root{font-family:"DM Sans",sans-serif;color-scheme:dark;--bg:#101114;--panel:#17191e;--panel2:#1d2027;--line:#292d35;--text:#f0f1f4;--muted:#9299a6;--accent:#b7a2ff;--accent2:#8e77ed;--user:#292638;--danger:#ff7777;--shadow:0 18px 50px #0003}
+:root[data-theme="light"]{color-scheme:light;--bg:#f7f8fb;--panel:#fff;--panel2:#f0f1f6;--line:#e4e6ed;--text:#20222a;--muted:#717887;--accent:#7254d6;--accent2:#5d43be;--user:#eeeafd;--shadow:0 18px 50px #18204412}
+body{margin:0;background:var(--bg);color:var(--text);font-size:14px}.app-shell{display:flex;min-height:100vh}.sidebar{width:270px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 15px 14px;flex-shrink:0;z-index:5}.brand-row{display:flex;align-items:center;gap:10px;font:800 17px Manrope;margin:0 8px 28px}.brand-mark,.welcome-orb{display:grid;place-items:center;background:linear-gradient(135deg,#c6b8ff,#7660d7);color:#191526;border-radius:12px;width:30px;height:30px;font-size:19px}.new-chat-btn{height:45px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;text-align:left;padding:0 14px;font-weight:600;cursor:pointer}.new-chat-btn span{font-size:19px;margin-right:8px;color:var(--accent)}.side-label{font-size:10px;letter-spacing:1.4px;color:var(--muted);font-weight:700}.side-nav{margin:22px 0 28px;display:grid;gap:5px}.nav-item{border:0;background:transparent;color:var(--muted);text-align:left;padding:11px 12px;border-radius:8px;cursor:pointer;font:500 13px "DM Sans"}.nav-item span{display:inline-block;width:25px;color:var(--accent)}.nav-item.active,.nav-item:hover{background:var(--panel2);color:var(--text)}.history-heading{display:flex;justify-content:space-between;align-items:center;padding:0 7px 10px}.text-btn,.inline-link{border:0;background:none;color:var(--accent);cursor:pointer;font:600 12px "DM Sans"}.history-list{overflow:auto;flex:1}.history-item{display:flex;align-items:center;gap:8px;padding:10px 9px;border-radius:8px;color:var(--muted);cursor:pointer;font-size:12px}.history-item:hover,.history-item.active{background:var(--panel2);color:var(--text)}.history-item .history-name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}.history-delete{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px}.sidebar-bottom{border-top:1px solid var(--line);padding-top:14px}.provider-mini{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;margin:0 6px 14px}.status-dot{width:7px;height:7px;border-radius:50%;background:#e2aa54}.user-chip{display:flex;align-items:center;gap:10px;padding:8px 5px}.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#3b3454;color:#e4dfff;font-weight:700}.user-chip strong,.user-chip small{display:block;font-size:11px}.user-chip small{color:var(--muted);margin-top:3px}.main-area{display:flex;flex-direction:column;min-width:0;flex:1;height:100vh}.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 28px;flex-shrink:0}.topbar-title{font:700 13px Manrope;display:flex;align-items:center;gap:12px}.secure-label{font:700 9px "DM Sans";letter-spacing:1.1px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:4px 7px}.topbar-actions{display:flex;gap:10px;align-items:center}.topbar select,.settings-card select,.settings-card input{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:9px 11px;border-radius:8px;font:500 12px "DM Sans";outline:none}.icon-btn{border:0;background:transparent;color:var(--muted);font-size:19px;cursor:pointer;width:34px;height:34px;border-radius:8px}.icon-btn:hover{background:var(--panel2);color:var(--text)}.menu-toggle,.mobile-close{display:none}.chat-view{flex:1;overflow:auto;display:flex;flex-direction:column;min-height:0}.welcome{width:min(760px,calc(100% - 40px));margin:auto;padding:40px 0 28px;text-align:center}.welcome-orb{width:48px;height:48px;border-radius:16px;margin:0 auto 22px;font-size:27px;box-shadow:0 0 45px #9e85ff44}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--accent);font-weight:700}.welcome h1,.settings-wrap h1{font:800 clamp(32px,4vw,47px)/1.13 Manrope;letter-spacing:-1.8px;margin:13px 0}.welcome h1 span{color:var(--accent)}.welcome-sub,.settings-intro{color:var(--muted);font-size:14px;line-height:1.7}.prompt-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:32px auto 22px;max-width:600px;text-align:left}.prompt-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;cursor:pointer;color:var(--text);text-align:left;transition:.2s}.prompt-card:hover{border-color:var(--accent);transform:translateY(-2px)}.prompt-card span{display:block;color:var(--accent);font-size:18px;margin-bottom:10px}.prompt-card strong,.prompt-card small{display:block}.prompt-card strong{font-size:12px}.prompt-card small{font-size:11px;color:var(--muted);margin-top:5px}.setup-note{font-size:11px;color:var(--muted);margin-top:17px}.inline-link{font-size:11px;text-decoration:underline;padding:0}.messages{width:min(800px,calc(100% - 40px));margin:0 auto;padding:24px 0 35px;display:flex;flex-direction:column;gap:24px}.message{display:flex;gap:13px;align-items:flex-start;animation:fade .2s ease}.message.user{flex-direction:row-reverse}.message-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:10px;display:grid;place-items:center;background:var(--panel2);color:var(--accent);font-weight:700}.message.user .message-avatar{background:#39334d;color:#e7deff}.message-body{max-width:calc(100% - 45px);min-width:0}.message.user .message-body{background:var(--user);border:1px solid #8d7bd326;border-radius:14px 4px 14px 14px;padding:11px 14px}.message-content{font-size:13px;line-height:1.75;overflow-wrap:anywhere}.message-content p{margin:0 0 10px}.message-content p:last-child{margin-bottom:0}.message-content ul,.message-content ol{padding-left:22px}.message-content pre{background:#0c0d10;border:1px solid #333743;border-radius:9px;padding:14px;overflow:auto;color:#e8e7f2;font:12px/1.6 ui-monospace,monospace}.message-content code{font:12px ui-monospace,monospace;background:var(--panel2);padding:2px 4px;border-radius:4px}.message-content pre code{background:none;padding:0}.message-actions{display:flex;gap:5px;margin-top:8px}.message-actions button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:5px 7px;cursor:pointer;border-radius:5px}.message-actions button:hover{background:var(--panel2);color:var(--text)}.typing{display:flex;gap:5px;padding:8px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:bounce .9s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}.composer-wrap{width:min(800px,calc(100% - 40px));margin:0 auto;padding:10px 0 15px;flex-shrink:0}.composer{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px 13px 9px;box-shadow:var(--shadow)}.composer:focus-within{border-color:#9582e8}.composer textarea{width:100%;resize:none;border:0;outline:0;background:transparent;color:var(--text);font:13px/1.6 "DM Sans";max-height:180px;min-height:28px}.composer textarea::placeholder{color:var(--muted)}.composer-bottom{display:flex;justify-content:space-between;align-items:center}.composer-hint,.disclaimer{font-size:10px;color:var(--muted)}.composer-bottom>div{display:flex;align-items:center;gap:5px}.send-btn{border:0;border-radius:9px;background:var(--accent);color:#191526;width:33px;height:33px;font-size:21px;font-weight:700;cursor:pointer}.send-btn:disabled{opacity:.45;cursor:not-allowed}.disclaimer{text-align:center;margin:9px 0 0}.settings-view{flex:1;overflow:auto}.settings-wrap{width:min(700px,calc(100% - 40px));margin:50px auto;padding-bottom:40px}.settings-wrap h1{font-size:34px}.settings-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:21px;margin:22px 0}.settings-card h3{font:700 14px Manrope;margin:0 0 17px}.settings-card p{font-size:12px;color:var(--muted);line-height:1.6}.field-label{display:block;font-size:11px;color:var(--muted);font-weight:600;margin:16px 0 7px}.settings-card select,.settings-card input{width:100%;height:40px}.muted{font-weight:400;color:var(--muted)}.inline-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:21px}.primary-btn,.secondary-btn,.danger-btn{border:0;border-radius:8px;padding:10px 14px;font:600 12px "DM Sans";cursor:pointer}.primary-btn{background:var(--accent);color:#171322}.secondary-btn{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.danger-btn{background:#6d3035;color:#ffe3e3}.form-status{min-height:17px;margin-bottom:0!important}.security-warning{background:#4a3b1d35;border:1px solid #a886493d;border-radius:11px;padding:14px 16px;font-size:12px;line-height:1.6}.security-warning strong{color:#e5bc6d}.security-warning p{margin:5px 0 0;color:var(--muted)}.settings-card a{color:var(--accent);font-size:12px;text-decoration:none}.hidden{display:none!important}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--panel2);border:1px solid var(--line);padding:10px 15px;border-radius:9px;font-size:12px;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+@media(max-width:760px){.sidebar{position:fixed;inset:0 auto 0 0;width:min(290px,85vw);transform:translateX(-105%);transition:transform .25s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.menu-toggle,.mobile-close{display:inline-grid;place-items:center}.topbar{height:60px;padding:0 13px;gap:8px}.topbar-title{flex:1}.secure-label{display:none}.topbar-actions{gap:4px}.topbar select{max-width:115px;padding:8px 6px;font-size:11px}.welcome{padding-top:35px}.welcome h1{font-size:34px}.prompt-grid{gap:8px;margin-top:25px}.prompt-card{padding:12px}.messages,.composer-wrap{width:calc(100% - 24px)}.composer-hint{font-size:9px}.settings-wrap{margin:30px auto}.settings-card{padding:16px}}
+@media(max-width:390px){.prompt-grid{grid-template-columns:1fr}.welcome-sub{font-size:12px}.topbar-title{font-size:11px}.topbar select{max-width:95px}}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark">✦</div><span>Personal AI</span>
+        <button class="icon-btn mobile-close" id="closeSidebar" aria-label="Close sidebar">×</button>
+      </div>
+      <button class="new-chat-btn" id="newChat"><span>＋</span> New chat</button>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-panel="chat"><span>◫</span> Chat</button>
+        <button class="nav-item" data-panel="settings"><span>⚙</span> Settings</button>
+        <button class="nav-item" data-panel="api"><span>⌘</span> API configuration</button>
+      </nav>
+      <div class="history-heading"><span class="side-label">RECENT CHATS</span><button id="clearHistory" class="text-btn">Clear</button></div>
+      <div class="history-list" id="historyList"></div>
+      <div class="sidebar-bottom">
+        <div class="provider-mini"><span class="status-dot"></span><span id="sidebarProvider">No provider configured</span></div>
+        <div class="user-chip"><div class="avatar">P</div><div><strong>Personal workspace</strong><small>Stored on this device</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="openSidebar" aria-label="Open sidebar">☰</button>
+        <div class="topbar-title"><span id="topTitle">New conversation</span><span class="secure-label">PERSONAL AI</span></div>
+        <div class="topbar-actions">
+          <select id="providerSelect" aria-label="AI provider">
+            <option value="gemini">Gemini</option><option value="groq">Groq</option>
+            <option value="openrouter">OpenRouter</option><option value="huggingface">Hugging Face</option>
+            <option value="custom">Custom OpenAI-compatible</option>
+          </select>
+          <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">☼</button>
+        </div>
+      </header>
+
+      <section class="chat-view" id="chatPanel">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orb">✦</div>
+          <p class="eyebrow">YOUR PERSONAL AI ASSISTANT</p>
+          <h1>What can I help you<br><span>with today?</span></h1>
+          <p class="welcome-sub">Ask anything, improve your writing, translate languages or learn something new.</p>
+          <div class="prompt-grid">
+            <button class="prompt-card" data-prompt="Write a professional email requesting an update on a pending task."><span>✉</span><strong>Write an email</strong><small>Professional emails and replies</small></button>
+            <button class="prompt-card" data-prompt="Correct this sentence and explain the changes:"><span>✎</span><strong>Correct my English</strong><small>Grammar, spelling and clarity</small></button>
+            <button class="prompt-card" data-prompt="Translate the following text into Marathi:"><span>文</span><strong>Translate languages</strong><small>English, Hindi and Marathi</small></button>
+            <button class="prompt-card" data-prompt="Explain this topic step by step in simple language:"><span>⌘</span><strong>Learn something</strong><small>Technical concepts and coding</small></button>
+          </div>
+          <div class="setup-note" id="setupNote"><span>ⓘ</span> Connect an AI provider in <button class="inline-link" id="openApiFromNote">API configuration</button> to start chatting.</div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <section class="settings-view hidden" id="settingsPanel">
+        <div class="settings-wrap">
+          <p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="settings-intro">Personalize how your assistant works.</p>
+          <div class="settings-card">
+            <h3>Appearance</h3><label class="field-label" for="themeSelect">Theme</label>
+            <select id="themeSelect"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System default</option></select>
+            <label class="field-label" for="languageSelect">Default response language</label>
+            <select id="languageSelect"><option value="auto">Auto-detect (recommended)</option><option value="English">English</option><option value="Hindi">Hindi</option><option value="Marathi">Marathi</option><option value="Hinglish">Hinglish</option></select>
+            <label class="field-label" for="toneSelect">Response style</label>
+            <select id="toneSelect"><option value="clear and conversational">Clear and conversational</option><option value="short and simple">Short and simple</option><option value="detailed and structured">Detailed and structured</option><option value="professional">Professional</option></select>
+          </div>
+          <div class="settings-card"><h3>Chat data</h3><p>Your conversations are stored in this browser using local storage.</p><button class="danger-btn" id="deleteAllChats">Delete all conversations</button></div>
+        </div>
+      </section>
+
+      <section class="settings-view hidden" id="apiPanel">
+        <div class="settings-wrap">
+          <p class="eyebrow">CONNECTIONS</p><h1>API configuration</h1>
+          <p class="settings-intro">Connect your preferred model provider. Use a backend proxy for a publicly deployed website.</p>
+          <div class="security-warning"><strong>Security notice</strong><p>Keys entered in browser mode are stored only in this browser, but JavaScript can expose them to anyone who can access your device or browser session. Do not use browser keys on a public/shared deployment. For production, use the included backend and keep keys in server environment variables.</p></div>
+          <div class="settings-card">
+            <label class="field-label" for="apiProvider">Provider</label><select id="apiProvider"><option value="gemini">Google Gemini</option><option value="groq">Groq</option><option value="openrouter">OpenRouter</option><option value="huggingface">Hugging Face</option><option value="custom">Custom OpenAI-compatible</option></select>
+            <label class="field-label" for="apiMode">Connection mode</label><select id="apiMode"><option value="backend">Secure backend proxy (recommended)</option><option value="browser">Browser API key (personal testing only)</option></select>
+            <label class="field-label" for="apiKey">API key <span class="muted">(browser mode only)</span></label><input id="apiKey" type="password" placeholder="Paste your provider API key" autocomplete="off">
+            <label class="field-label" for="modelSelect">Model</label><select id="modelSelect"></select>
+            <label class="field-label" for="customModel">Custom model ID <span class="muted">(optional override)</span></label><input id="customModel" type="text" placeholder="e.g. provider/model-id">
+            <div id="customEndpointWrap" class="hidden"><label class="field-label" for="customEndpoint">Custom API base URL</label><input id="customEndpoint" type="url" placeholder="https://api.example.com/v1"></div>
+            <div class="inline-actions"><button class="primary-btn" id="saveApi">Save configuration</button><button class="secondary-btn" id="testApi">Test connection</button><button class="text-btn" id="removeKey">Remove key</button></div>
+            <p class="form-status" id="apiStatus" role="status"></p>
+          </div>
+          <div class="settings-card"><h3>Provider information</h3><p id="providerHelp">Choose a provider to see connection guidance.</p><a id="providerDocs" href="https://ai.google.dev/" target="_blank" rel="noopener noreferrer">Open provider documentation ↗</a></div>
+        </div>
+      </section>
+
+      <footer class="composer-wrap" id="composerWrap">
+        <div class="composer">
+          <textarea id="messageInput" rows="1" placeholder="Message your assistant..." aria-label="Message your assistant"></textarea>
+          <div class="composer-bottom"><span class="composer-hint">Enter to send · Shift + Enter for a new line</span><div><button class="icon-btn clear-input" id="clearInput" title="Clear input">⌫</button><button class="send-btn" id="sendBtn" aria-label="Send message">↑</button></div></div>
+        </div>
+        <p class="disclaimer">AI can make mistakes. Check important information before relying on it.</p>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+/* Public frontend defaults only. Never put secret API keys in this file. */
+window.APP_CONFIG = {
+  // Set this to your deployed backend URL, e.g. https://your-api.example.com
+  // Leave blank to use browser mode for personal/local testing.
+  API_BASE_URL: "",
+  DEFAULT_PROVIDER: "gemini",
+  DEFAULT_MODE: "backend",
+  REQUEST_TIMEOUT_MS: 60000,
+  MAX_HISTORY_MESSAGES: 30
+};
+</script>
+<script>
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const STORE = "personal-ai-chatbot-v1";
+const DEFAULT_MODELS = {
+  gemini: ["gemini-2.5-flash","gemini-2.0-flash"],
+  groq: ["llama-3.3-70b-versatile","openai/gpt-oss-120b","qwen/qwen3-32b"],
+  openrouter: ["openrouter/auto","meta-llama/llama-3.3-70b-instruct"],
+  huggingface: ["Qwen/Qwen2.5-7B-Instruct"],
+  custom: ["gpt-4o-mini"]
+};
+const PROVIDER_INFO = {
+  gemini: ["Google AI Studio API key. Gemini uses its generateContent REST endpoint.","https://ai.google.dev/gemini-api/docs"],
+  groq: ["Groq provides an OpenAI-compatible chat completions endpoint.","https://console.groq.com/docs/quickstart"],
+  openrouter: ["OpenRouter routes requests to supported models. Check model availability and provider terms.","https://openrouter.ai/docs"],
+  huggingface: ["Hugging Face Inference Providers support varies by model and account.","https://huggingface.co/docs/inference-providers"],
+  custom: ["Enter an OpenAI-compatible base URL and a model ID.","https://platform.openai.com/docs/api-reference/chat"]
+};
+let state = loadState();
+let activePanel = "chat", busy = false, currentChatId = null;
+function loadState(){
+  try { return Object.assign({chats:[],settings:{theme:"dark",language:"auto",tone:"clear and conversational"},apis:{}},JSON.parse(localStorage.getItem(STORE)||"{}")); }
+  catch { return {chats:[],settings:{theme:"dark",language:"auto",tone:"clear and conversational"},apis:{}}; }
+}
+function persist(){ localStorage.setItem(STORE,JSON.stringify(state)); }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function activeConfig(){ return state.apis[$("providerSelect").value] || {mode:window.APP_CONFIG.DEFAULT_MODE||"backend",model:DEFAULT_MODELS[$("providerSelect").value][0]}; }
+function activeChat(){ return state.chats.find(c=>c.id===currentChatId); }
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600);}
+function setTheme(theme){const resolved=theme==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):theme;document.documentElement.dataset.theme=resolved;$("themeSelect").value=theme;$("themeToggle").textContent=resolved==="dark"?"☼":"☾";}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+// Small safe Markdown renderer: raw HTML is escaped; supports fenced code, inline code, bold, lists and paragraphs.
+function renderMarkdown(input){
+  const blocks=[]; let text=String(input||"").replace(/\r\n/g,"\n");
+  text=text.replace(/```([\w+-]*)\n([\s\S]*?)```/g,(_,lang,code)=>{blocks.push(`<pre><code class="language-${escapeHTML(lang)}">${escapeHTML(code.trimEnd())}</code></pre>`);return `\n@@CODE${blocks.length-1}@@\n`;});
+  let safe=escapeHTML(text);
+  safe=safe.replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*\n]+)\*/g,"<em>$1</em>");
+  const lines=safe.split("\n"), out=[]; let list=null, para=[];
+  const flushP=()=>{if(para.length){out.push("<p>"+para.join("<br>")+"</p>");para=[];}};
+  const flushL=()=>{if(list){out.push(`</${list}>`);list=null;}};
+  for(const line of lines){
+    const codeMatch=line.match(/^@@CODE(\d+)@@$/);
+    if(codeMatch){flushP();flushL();out.push(blocks[Number(codeMatch[1])]);continue;}
+    const ul=line.match(/^\s*[-*]\s+(.+)/), ol=line.match(/^\s*\d+\.\s+(.+)/);
+    if(ul||ol){flushP();const type=ul?"ul":"ol";if(list!==type){flushL();out.push(`<${type}>`);list=type;}out.push(`<li>${(ul||ol)[1]}</li>`);}
+    else if(!line.trim()){flushP();flushL();}
+    else {flushL();para.push(line);}
+  }
+  flushP();flushL();return out.join("");
+}
+function showPanel(name){
+  activePanel=name;
+  $("chatPanel").classList.toggle("hidden",name!=="chat");$("composerWrap").classList.toggle("hidden",name!=="chat");
+  $("settingsPanel").classList.toggle("hidden",name!=="settings");$("apiPanel").classList.toggle("hidden",name!=="api");
+  document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.panel===name));
+  $("topTitle").textContent=name==="chat"?(activeChat()?.title||"New conversation"):name==="settings"?"Settings":"API configuration";
+}
+function newChat(){
+  const c={id:uid(),title:"New conversation",messages:[],createdAt:Date.now()};
+  state.chats.unshift(c);currentChatId=c.id;persist();renderHistory();renderMessages();showPanel("chat");$("messageInput").focus();
+}
+function renderHistory(){
+  const root=$("historyList");root.innerHTML="";
+  state.chats.forEach(c=>{
+    const item=document.createElement("div");item.className="history-item"+(c.id===currentChatId?" active":"");
+    const name=document.createElement("span");name.className="history-name";name.textContent=c.title||"New conversation";
+    const del=document.createElement("button");del.className="history-delete";del.textContent="×";del.title="Delete conversation";del.addEventListener("click",e=>{e.stopPropagation();deleteChat(c.id);});
+    item.append(name,del);item.addEventListener("click",()=>{currentChatId=c.id;renderHistory();renderMessages();showPanel("chat");});root.append(item);
+  });
+  $("sidebarProvider").textContent=state.apis[$("providerSelect").value]?.mode==="browser"?"Browser key configured":(state.apis[$("providerSelect").value]?"Backend configured":"Configure a provider");
+}
+function deleteChat(id){state.chats=state.chats.filter(c=>c.id!==id);if(currentChatId===id)currentChatId=state.chats[0]?.id||null;persist();renderHistory();renderMessages();if(!currentChatId)showWelcome();}
+function showWelcome(){ $("welcome").classList.remove("hidden");$("messages").innerHTML="";$("topTitle").textContent="New conversation"; }
+function renderMessages(){
+  const chat=activeChat();$("messages").innerHTML="";
+  if(!chat||!chat.messages.length){showWelcome();return;}
+  $("welcome").classList.add("hidden");
+  chat.messages.forEach((m,i)=>appendMessage(m.role,m.content,i));
+  $("topTitle").textContent=chat.title;
+}
+function appendMessage(role,content,index){
+  const node=document.createElement("article");node.className="message "+(role==="user"?"user":"assistant");
+  const avatar=document.createElement("div");avatar.className="message-avatar";avatar.textContent=role==="user"?"P":"✦";
+  const body=document.createElement("div");body.className="message-body";
+  const contentEl=document.createElement("div");contentEl.className="message-content";contentEl.innerHTML=renderMarkdown(content);
+  body.append(contentEl);
+  if(role==="assistant"){
+    const actions=document.createElement("div");actions.className="message-actions";
+    const copy=document.createElement("button");copy.textContent="Copy";copy.addEventListener("click",()=>navigator.clipboard?.writeText(content).then(()=>toast("Response copied")).catch(()=>toast("Clipboard unavailable")));
+    const regen=document.createElement("button");regen.textContent="Regenerate";regen.addEventListener("click",()=>regenerate(index));
+    actions.append(copy,regen);body.append(actions);
+  }
+  node.append(avatar,body);$("messages").append(node);
+}
+function showTyping(){const n=document.createElement("div");n.id="typingIndicator";n.className="message";n.innerHTML='<div class="message-avatar">✦</div><div class="message-body"><div class="typing"><i></i><i></i><i></i></div></div>';$("messages").append(n);$("messages").scrollTop=$("messages").scrollHeight;}
+function scrollBottom(){const v=$("chatPanel");v.scrollTop=v.scrollHeight;}
+function makeSystemPrompt(){
+  const lang=state.settings.language||"auto",tone=state.settings.tone||"clear and conversational";
+  return `You are a helpful personal AI assistant. Help with general questions, professional emails, office communication, English/Hindi/Marathi translation, grammar correction, sentence improvement, learning, programming, debugging and summarization. Understand Hinglish and mixed Marathi-English. Respond in the language used by the user unless they request another language. Default response language: ${lang}. Style: ${tone}. Be clear, natural and accurate. For email drafts, include a useful subject when appropriate. Explain technical topics step by step when asked. Do not claim to have performed actions outside this chat.`;
+}
+async function sendMessage(overrideText){
+  if(busy)return;
+  const input=$("messageInput"),text=(overrideText??input.value).trim();if(!text)return;
+  if(!currentChatId)newChat();
+  const chat=activeChat();chat.messages.push({role:"user",content:text});if(chat.messages.length===1){chat.title=text.slice(0,42)+(text.length>42?"…":"");}
+  input.value="";resizeInput();$("welcome").classList.add("hidden");appendMessage("user",text,chat.messages.length-1);persist();renderHistory();showPanel("chat");showTyping();busy=true;$("sendBtn").disabled=true;
+  try{
+    const reply=await callProvider(chat);
+    $("typingIndicator")?.remove();chat.messages.push({role:"assistant",content:reply});persist();appendMessage("assistant",reply,chat.messages.length-1);renderHistory();scrollBottom();
+  }catch(err){
+    $("typingIndicator")?.remove();const msg=`**Request failed:** ${err.message}\n\nCheck your provider, model, API key or backend configuration, then try again.`;
+    chat.messages.push({role:"assistant",content:msg});persist();appendMessage("assistant",msg,chat.messages.length-1);scrollBottom();
+  }finally{busy=false;$("sendBtn").disabled=false;input.focus();}
+}
+async function callProvider(chat){
+  const provider=$("providerSelect").value,cfg=state.apis[provider]||{mode:window.APP_CONFIG.DEFAULT_MODE||"backend",model:DEFAULT_MODELS[provider][0]};
+  const model=cfg.customModel||cfg.model||DEFAULT_MODELS[provider][0];
+  const messages=[{role:"system",content:makeSystemPrompt()},...chat.messages.slice(-((window.APP_CONFIG.MAX_HISTORY_MESSAGES||30))).map(m=>({role:m.role,content:m.content}))];
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),window.APP_CONFIG.REQUEST_TIMEOUT_MS||60000);
+  try{
+    if(cfg.mode==="browser")return await directRequest(provider,cfg.apiKey,model,messages,controller.signal);
+    const base=(window.APP_CONFIG.API_BASE_URL||"").replace(/\/$/,"");
+    if(!base)throw new Error("No backend URL is configured. Deploy the backend and set API_BASE_URL in config.js, or select Browser API key mode for local personal testing.");
+    const response=await fetch(`${base}/api/chat`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({provider,model,messages,customBaseUrl:cfg.customEndpoint||""}),signal:controller.signal});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||`Backend error (${response.status})`);
+    return data.reply;
+  }finally{clearTimeout(timeout);}
+}
+async function directRequest(provider,key,model,messages,signal){
+  if(!key)throw new Error("Add an API key in API configuration.");
+  let url,headers={"Content-Type":"application/json"},body;
+  if(provider==="gemini"){
+    url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+    body={systemInstruction:{parts:[{text:messages[0].content}]},contents:messages.slice(1).map(m=>({role:m.role==="assistant"?"model":"user",parts:[{text:m.content}]})),generationConfig:{temperature:0.7}};
+  }else{
+    const endpoints={groq:"https://api.groq.com/openai/v1/chat/completions",openrouter:"https://openrouter.ai/api/v1/chat/completions",huggingface:"https://router.huggingface.co/v1/chat/completions",custom:(state.apis.custom?.customEndpoint||"").replace(/\/$/,"")+"/chat/completions"};
+    url=endpoints[provider];if(!url||url==="/chat/completions")throw new Error("Set a valid custom API base URL.");
+    headers.Authorization=`Bearer ${key}`;body={model,messages,temperature:0.7,stream:false};
+    if(provider==="openrouter"){headers["HTTP-Referer"]=location.origin;headers["X-Title"]="Personal AI Assistant";}
+  }
+  const r=await fetch(url,{method:"POST",headers,body:JSON.stringify(body),signal});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(data.error?.message||data.error||`Provider error (${r.status})`);
+  if(provider==="gemini")return data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("")||"The model returned an empty response.";
+  return data.choices?.[0]?.message?.content||data.generated_text||"The model returned an empty response.";
+}
+async function regenerate(index){
+  const chat=activeChat();if(!chat||busy)return;
+  let userIndex=index-1;if(chat.messages[index]?.role==="assistant")userIndex=index-1;
+  while(userIndex>=0&&chat.messages[userIndex].role!=="user")userIndex--;
+  if(userIndex<0)return;
+  chat.messages=chat.messages.slice(0,userIndex+1);persist();renderMessages();
+  busy=true;$("sendBtn").disabled=true;showTyping();
+  try{const reply=await callProvider(chat);$("typingIndicator")?.remove();chat.messages.push({role:"assistant",content:reply});persist();renderMessages();scrollBottom();}
+  catch(e){$("typingIndicator")?.remove();toast(e.message);}
+  finally{busy=false;$("sendBtn").disabled=false;}
+}
+function resizeInput(){const el=$("messageInput");el.style.height="auto";el.style.height=Math.min(el.scrollHeight,180)+"px";}
+function updateProviderUI(){
+  const p=$("apiProvider").value; $("modelSelect").innerHTML="";
+  (DEFAULT_MODELS[p]||[]).forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=m;$("modelSelect").append(o);});
+  $("providerHelp").textContent=PROVIDER_INFO[p][0];$("providerDocs").href=PROVIDER_INFO[p][1];
+  $("customEndpointWrap").classList.toggle("hidden",p!=="custom");
+  const cfg=state.apis[p];if(cfg){$("apiMode").value=cfg.mode||"backend";$("apiKey").value=cfg.apiKey||"";$("modelSelect").value=cfg.model||DEFAULT_MODELS[p][0];$("customModel").value=cfg.customModel||"";$("customEndpoint").value=cfg.customEndpoint||"";}
+  else{$("apiMode").value=window.APP_CONFIG.DEFAULT_MODE||"backend";$("apiKey").value="";$("customModel").value="";$("customEndpoint").value="";}
+}
+function saveApi(){
+  const p=$("apiProvider").value,mode=$("apiMode").value;
+  state.apis[p]={mode,apiKey:mode==="browser"?$("apiKey").value.trim():"",model:$("modelSelect").value,customModel:$("customModel").value.trim(),customEndpoint:$("customEndpoint").value.trim()};
+  persist();$("providerSelect").value=p;$("apiStatus").textContent="Configuration saved on this device.";renderHistory();toast("Configuration saved");
+}
+async function testApi(){
+  saveApi();$("apiStatus").textContent="Testing connection…";
+  try{
+    const p=$("apiProvider").value,cfg=state.apis[p],model=cfg.customModel||cfg.model;
+    const testChat={messages:[{role:"user",content:"Reply with exactly: Connection successful."}]};
+    const answer=await callProviderWithConfig(p,cfg,model,testChat);
+    $("apiStatus").textContent="Connected successfully. Model response: "+answer.slice(0,100);toast("Connection successful");
+  }catch(e){$("apiStatus").textContent="Connection failed: "+e.message;}
+}
+async function callProviderWithConfig(p,cfg,model,chat){
+  if(cfg.mode==="browser")return directRequest(p,cfg.apiKey,model,[{role:"system",content:makeSystemPrompt()},...chat.messages]);
+  const base=(window.APP_CONFIG.API_BASE_URL||"").replace(/\/$/,"");if(!base)throw new Error("Set API_BASE_URL in config.js after deploying the backend.");
+  const r=await fetch(`${base}/api/chat`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({provider:p,model,messages:[{role:"system",content:makeSystemPrompt()},...chat.messages],customBaseUrl:cfg.customEndpoint||""})});
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||`Backend error ${r.status}`);return d.reply;
+}
+function init(){
+  setTheme(state.settings.theme||"dark");$("languageSelect").value=state.settings.language||"auto";$("toneSelect").value=state.settings.tone||"clear and conversational";
+  $("providerSelect").value=state.apis[window.APP_CONFIG.DEFAULT_PROVIDER]?window.APP_CONFIG.DEFAULT_PROVIDER:(window.APP_CONFIG.DEFAULT_PROVIDER||"gemini");
+  $("apiProvider").value=$("providerSelect").value;updateProviderUI();renderHistory();
+  if(state.chats.length){currentChatId=state.chats[0].id;renderMessages();}else showWelcome();
+  $("newChat").addEventListener("click",newChat);
+  document.querySelectorAll(".nav-item").forEach(n=>n.addEventListener("click",()=>showPanel(n.dataset.panel)));
+  $("openSidebar").addEventListener("click",()=>$("sidebar").classList.add("open"));$("closeSidebar").addEventListener("click",()=>$("sidebar").classList.remove("open"));
+  $("openApiFromNote").addEventListener("click",()=>showPanel("api"));
+  document.querySelectorAll(".prompt-card").forEach(b=>b.addEventListener("click",()=>{showPanel("chat");$("messageInput").value=b.dataset.prompt+" ";$("messageInput").focus();resizeInput();}));
+  $("sendBtn").addEventListener("click",()=>sendMessage());$("messageInput").addEventListener("input",resizeInput);
+  $("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}});
+  $("clearInput").addEventListener("click",()=>{$("messageInput").value="";resizeInput();});
+  $("providerSelect").addEventListener("change",()=>{renderHistory();});
+  $("apiProvider").addEventListener("change",updateProviderUI);$("saveApi").addEventListener("click",saveApi);$("testApi").addEventListener("click",testApi);
+  $("removeKey").addEventListener("click",()=>{const p=$("apiProvider").value;if(state.apis[p]){delete state.apis[p];persist();updateProviderUI();renderHistory();$("apiStatus").textContent="Saved key/configuration removed.";toast("Configuration removed");}});
+  $("themeSelect").addEventListener("change",e=>{state.settings.theme=e.target.value;persist();setTheme(e.target.value);});
+  $("themeToggle").addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";state.settings.theme=next;persist();setTheme(next);});
+  $("languageSelect").addEventListener("change",e=>{state.settings.language=e.target.value;persist();});
+  $("toneSelect").addEventListener("change",e=>{state.settings.tone=e.target.value;persist();});
+  $("clearHistory").addEventListener("click",()=>{if(confirm("Delete all conversations?")){state.chats=[];currentChatId=null;persist();renderHistory();showWelcome();}});
+  $("deleteAllChats").addEventListener("click",()=>{if(confirm("Delete all conversations?")){state.chats=[];currentChatId=null;persist();renderHistory();showWelcome();toast("All conversations deleted");}});
+}
+init();
+})();
+</script>
+</body>
+</html>
